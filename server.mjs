@@ -82,8 +82,13 @@ export function createApp({ client, db, origin, productId, secure = true }) {
         ['failed','cancelled','expired'].includes(status) ? 'failed' : 'pending'});
     } catch { return res.status(503).json({error:'Payment confirmation temporarily unavailable'}); }
   });
-  app.use('/api/',(req,res)=>res.status(404).json({error:'Not found'}));
-  app.use(express.static(fileURLToPath(new URL('./public/',import.meta.url)),{extensions:['html']}));
+  const BLOCKED = new Set(['.env','server.mjs','package.json','package-lock.json','checkout.test.mjs','render.yaml','README.md','.gitignore','.env.example']);
+  app.use((req,res,next) => {
+    const name = (req.path.split('/').pop() || '').toLowerCase();
+    if (BLOCKED.has(name) || req.path.includes('/node_modules/') || req.path.includes('/data/')) return res.status(404).end();
+    next();
+  });
+  app.use(express.static(fileURLToPath(new URL('./',import.meta.url)),{extensions:['html']}));
   app.use((err,req,res,next)=>res.status(err.status === 400 ? 400 : 500).json({error:'Request could not be processed'}));
   return app;
 }
