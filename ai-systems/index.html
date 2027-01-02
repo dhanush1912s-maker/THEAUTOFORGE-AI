@@ -5547,7 +5547,7 @@ html.af-preloading .nimbus-nav-fixed{visibility:hidden!important;opacity:0!impor
             </div>
 
             <!-- ==============================================================
-                 RIGHT BRANCH: JARVIS + 5 OPERATIONS SPECIALISTS
+                 RIGHT BRANCH: JARVIS + 4 OPERATIONS SPECIALISTS
                  ============================================================== -->
             <div class="af-branch" id="branch-manager-2" data-branch="manager-2">
               <div class="af-manager-slot">
@@ -5559,7 +5559,7 @@ html.af-preloading .nimbus-nav-fixed{visibility:hidden!important;opacity:0!impor
                   data-level="3"
                   tabindex="0"
                   role="button"
-                  aria-label="JARVIS: Operations and Automation Management. Click to inspect.">
+                  aria-label="JARVIS: Operations Management. Click to inspect.">
                   <div class="af-manager-header">
                     <div class="af-node-top">
                       <div class="af-icon-box" aria-hidden="true">
@@ -5568,7 +5568,7 @@ html.af-preloading .nimbus-nav-fixed{visibility:hidden!important;opacity:0!impor
                       <div class="af-node-meta">
                         <span class="af-tier-tag">Level 03 · Managing Layer</span>
                         <h3 class="af-node-label">JARVIS</h3>
-                        <p class="af-node-subtitle">Operations &amp; Automation Management</p>
+                        <p class="af-node-subtitle">Operations Management</p>
                       </div>
                     </div>
                     <button 
@@ -5577,8 +5577,8 @@ html.af-preloading .nimbus-nav-fixed{visibility:hidden!important;opacity:0!impor
                       data-toggle-branch="manager-2"
                       aria-expanded="true"
                       aria-controls="specialists-manager-2"
-                      title="Toggle 5 Operations Specialist Agents">
-                      <span class="af-collapse-text">5 Agents</span>
+                      title="Toggle 4 Operations Specialist Agents">
+                      <span class="af-collapse-text">4 Agents</span>
                       <svg viewBox="0 0 24 24" aria-hidden="true">
                         <polyline points="6 9 12 15 18 9" />
                       </svg>
@@ -5598,7 +5598,7 @@ html.af-preloading .nimbus-nav-fixed{visibility:hidden!important;opacity:0!impor
                     </li>
                     <li class="af-responsibility-item">
                       <span class="af-bullet" aria-hidden="true"></span>
-                      <span>Coordinates social and automation specialists.</span>
+                      <span>Coordinates social and email specialists.</span>
                     </li>
                     <li class="af-responsibility-item">
                       <span class="af-bullet" aria-hidden="true"></span>
@@ -8364,7 +8364,7 @@ html.af-preloading .nimbus-nav-fixed{visibility:hidden!important;opacity:0!impor
       ]
     },
     {
-      min: 980, time: '4:20 PM', initial: 'J', agent: 'Jarvis', mascot: '/jarvis-manager.png', role: 'Operations & Automation Manager',
+      min: 980, time: '4:20 PM', initial: 'J', agent: 'Jarvis', mascot: '/jarvis-manager.png', role: 'Operations Manager',
       text: 'Your biggest client emailed. Your rule says no automated reply.',
       decisionId: 2,
       defaultChoice: "I'll reply myself",
@@ -8408,7 +8408,7 @@ html.af-preloading .nimbus-nav-fixed{visibility:hidden!important;opacity:0!impor
       text: "Reconciled system logs and prepared today's task queue."
     },
     {
-      min: 1830, time: '6:30 AM', initial: 'J', agent: 'Jarvis', mascot: '/jarvis-manager.png', role: 'Operations & Automation Manager',
+      min: 1830, time: '6:30 AM', initial: 'J', agent: 'Jarvis', mascot: '/jarvis-manager.png', role: 'Operations Manager',
       text: 'Two vendor renewals came due before business hours. Approve auto-renewal?',
       decisionId: 4,
       defaultChoice: 'Approve renewals',
@@ -9283,18 +9283,18 @@ html.af-preloading .nimbus-nav-fixed{visibility:hidden!important;opacity:0!impor
           label: 'Jarvis',
           tier: 'Managing Agent 02',
           tlName: 'AutoForge AI',
-          responsibility: 'Operations & Automation Manager',
+          responsibility: 'Operations Manager',
           parent: 'assistant',
           children: ['spec-operations', 'spec-browser', 'spec-social', 'spec-email'],
           scope: [
             'Coordinates operational tasks.',
             'Assigns tasks to four specialist agents.',
-            'Manages automation execution.',
+            'Manages operational execution.',
             'Monitors workflow progress and errors.',
             'Reports operational results.'
           ],
           tools: ['MCP', 'Connected applications', 'AI models', 'Specialist agents'],
-          memory: { desc: 'Reads SOPs, workflow docs & operational state from the Second Brain; logs automation runs & fixes.', apps: ['Obsidian', 'Notion', 'Google Drive'] }
+          memory: { desc: 'Reads SOPs, workflow docs & operational state from the Second Brain; logs operational runs & fixes.', apps: ['Obsidian', 'Notion', 'Google Drive'] }
         },
         'spec-sales': {
           id: 'spec-sales',
@@ -9376,7 +9376,7 @@ html.af-preloading .nimbus-nav-fixed{visibility:hidden!important;opacity:0!impor
           id: 'spec-operations',
           code: 'AF-L4-SPEC05',
           label: 'Sam — Operations Agent',
-          tier: 'Operations & Automation Specialist',
+          tier: 'Operations Specialist',
           tlName: 'Jarvis',
           responsibility: 'Operations Specialist',
           parent: 'manager-2',
@@ -9395,7 +9395,7 @@ html.af-preloading .nimbus-nav-fixed{visibility:hidden!important;opacity:0!impor
           id: 'spec-browser',
           code: 'AF-L4-SPEC06',
           label: 'Emma — Browser Agent',
-          tier: 'Operations & Automation Specialist',
+          tier: 'Operations Specialist',
           tlName: 'Jarvis',
           responsibility: 'Browser Automation Specialist',
           parent: 'manager-2',
@@ -9414,7 +9414,7 @@ html.af-preloading .nimbus-nav-fixed{visibility:hidden!important;opacity:0!impor
           id: 'spec-social',
           code: 'AF-L4-SPEC07',
           label: 'Nova — Social Media Agent',
-          tier: 'Operations & Automation Specialist',
+          tier: 'Operations Specialist',
           tlName: 'Jarvis',
           responsibility: 'Social Media Management Specialist',
           parent: 'manager-2',
@@ -9433,7 +9433,7 @@ html.af-preloading .nimbus-nav-fixed{visibility:hidden!important;opacity:0!impor
           id: 'spec-email',
           code: 'AF-L4-SPEC08',
           label: 'MAILO — Email Agent',
-          tier: 'Operations & Automation Specialist',
+          tier: 'Operations Specialist',
           tlName: 'Jarvis',
           responsibility: 'Email Management Specialist',
           parent: 'manager-2',
