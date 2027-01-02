@@ -12698,7 +12698,7 @@ void main() {
           tlName: 'AutoForge AI',
           responsibility: 'Operations & Automation Manager',
           parent: 'assistant',
-          children: ['spec-operations', 'spec-browser', 'spec-social', 'spec-n8n', 'spec-email'],
+          children: ['spec-operations', 'spec-browser', 'spec-social', 'spec-coding', 'spec-email'],
           scope: [
             'Coordinates operational tasks.',
             'Assigns tasks to five specialist agents.',
@@ -12706,7 +12706,7 @@ void main() {
             'Monitors workflow progress and errors.',
             'Reports operational results.'
           ],
-          tools: ['MCP', 'n8n', 'Connected applications', 'AI models', 'Specialist agents'],
+          tools: ['MCP', 'Coding agent', 'Connected applications', 'AI models', 'Specialist agents'],
           memory: { desc: 'Reads SOPs, workflow docs & operational state from the Second Brain; logs automation runs & fixes.', apps: ['Obsidian', 'Notion', 'Google Drive'] }
         },
         'spec-sales': {
@@ -12842,24 +12842,24 @@ void main() {
           tools: ['Instagram', 'Facebook', 'YouTube', 'Pinterest', 'Threads', 'Social media scheduling tools', 'MCP'],
           memory: { desc: 'Pulls approved content calendars & messaging guidelines from the Second Brain.', apps: ['Obsidian', 'Notion', 'Google Drive'] }
         },
-        'spec-n8n': {
-          id: 'spec-n8n',
+        'spec-coding': {
+          id: 'spec-coding',
           code: 'AF-L4-SPEC08',
-          label: 'Nico — n8n Agent',
+          label: 'Nico — Coding Agent',
           tier: 'Operations & Automation Specialist',
           tlName: 'Jarvis',
-          responsibility: 'Workflow Automation Specialist',
+          responsibility: 'Coding and Automation Specialist',
           parent: 'manager-2',
           children: [],
           scope: [
-            'Workflow creation and configuration.',
-            'Application integrations.',
-            'Trigger and event-based automation.',
-            'API-based workflow execution.',
+            'Writing and editing code.',
+            'Debugging and fixing errors.',
+            'Building scripts and small tools.',
+            'Reading and explaining code.',
             'Automation monitoring and troubleshooting.'
           ],
-          tools: ['n8n', 'APIs', 'Webhooks', 'JSON', 'MCP', 'Connected applications'],
-          memory: { desc: 'Reads workflow blueprints & API specs from the Second Brain; logs execution audits.', apps: ['Obsidian', 'Notion', 'n8n'] }
+          tools: ['Coding agent', 'APIs', 'JSON', 'MCP', 'Connected applications'],
+          memory: { desc: 'Reads project docs & coding guidelines from the Second Brain; logs code changes.', apps: ['Obsidian', 'Notion', 'Google Drive'] }
         },
         'spec-email': {
           id: 'spec-email',
@@ -12913,7 +12913,6 @@ void main() {
         'Pinterest': `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#E60023"/><path d="M12.3 6.8c-3.1 0-4.9 2.1-4.9 4.4 0 1.2.6 2.3 1.6 2.7.2.1.3 0 .3-.2l.3-1.1c0-.1 0-.2-.1-.3-.4-.4-.5-1-.5-1.6 0-1.6 1.2-3 3.2-3 1.7 0 2.7 1 2.7 2.5 0 1.8-.9 3.2-2.1 3.2-.7 0-1.2-.6-1-1.3.2-.8.6-1.7.6-2.3 0-.5-.3-1-.9-1-.7 0-1.3.7-1.3 1.7 0 .6.2 1 .2 1l-.9 3.7c-.2.9-.1 2.1 0 2.3h.2c.2-.3.9-1.2 1.1-2.1l.4-1.6c.3.5 1.1.9 1.9.9 2.5 0 4.2-2.2 4.2-5 0-2.6-2.1-4.9-5-4.9z" fill="#FFF"/></svg>`,
         'Threads': `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="#18181B" stroke-width="1.8"/><path d="M15.2 11.4c-.3-2.1-1.6-3.2-3.5-3.2-1.9 0-3.2 1.1-3.4 2.7h1.9c.2-.7.7-1.1 1.5-1.1.9 0 1.5.5 1.6 1.5-.7-.2-1.5-.3-2.3-.2-1.7.1-2.8 1.1-2.8 2.5 0 1.5 1.2 2.5 2.9 2.5 1.8 0 3.1-1.1 3.3-3 .9.5 1.4 1.3 1.4 2.4 0 1.8-1.4 3.2-3.8 3.2-2.7 0-4.6-1.9-4.6-4.7" stroke="#18181B" stroke-width="1.6" stroke-linecap="round"/></svg>`,
         'Canva': `<svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="afCanG" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#00C4CC"/><stop offset="1" stop-color="#7D2AE8"/></linearGradient></defs><circle cx="12" cy="12" r="10" fill="url(#afCanG)"/><path d="M15.3 14.3c-.7 1.3-2 2.2-3.6 2.2-2.2 0-3.7-1.7-3.7-4.3 0-2.8 1.8-4.7 4-4.7 1.4 0 2.5.7 2.8 1.8" stroke="#FFF" stroke-width="2.1" stroke-linecap="round"/></svg>`,
-        'n8n': `<svg viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="2.6" stroke="#EA4B71" stroke-width="2"/><circle cx="12" cy="12" r="2.6" stroke="#EA4B71" stroke-width="2"/><circle cx="19" cy="7" r="2.4" stroke="#EA4B71" stroke-width="2"/><circle cx="19" cy="17" r="2.4" stroke="#EA4B71" stroke-width="2"/><path d="M7.6 12h1.8M14.3 10.6l2.5-2.1M14.3 13.4l2.5 2.1" stroke="#EA4B71" stroke-width="1.9" stroke-linecap="round"/></svg>`,
         'Outlook': `<svg viewBox="0 0 24 24" fill="none"><rect x="8" y="5" width="13" height="14" rx="2" fill="#0078D4"/><path d="M8 7l6.5 5L21 7" stroke="#FFF" stroke-width="1.5"/><rect x="2" y="6.5" width="10" height="11" rx="2" fill="#0364B8"/><circle cx="7" cy="12" r="2.7" stroke="#FFF" stroke-width="1.8"/></svg>`,
         'Playwright': `<svg viewBox="0 0 24 24" fill="none"><path d="M4 6.5c0-1 .8-1.5 2-1.5h5c1.2 0 2 .5 2 1.5V12c0 3-2 5-4.5 5S4 15 4 12V6.5z" fill="#2EAD33"/><path d="M11 8.5c0-1 .8-1.5 2-1.5h5c1.2 0 2 .5 2 1.5V14c0 3-2 5-4.5 5S11 17 11 14V8.5z" fill="#E2574C"/><circle cx="14" cy="12.5" r="0.9" fill="#FFF"/><circle cx="17.2" cy="12.5" r="0.9" fill="#FFF"/><path d="M14.2 15.2c.8.7 2 .7 2.8 0" stroke="#FFF" stroke-width="1.2" stroke-linecap="round"/></svg>`,
         'CRM platforms': `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.2" stroke="#FF7A59" stroke-width="2"/><circle cx="18.5" cy="6" r="2" fill="#FF7A59"/><circle cx="5.5" cy="18" r="2" fill="#FF7A59"/><circle cx="18.5" cy="18" r="1.8" fill="#FF7A59"/><path d="M14.5 9.8l2.5-2.4M9.5 14.2l-2.5 2.4M14.6 14.2l2.4 2.4" stroke="#FF7A59" stroke-width="1.8" stroke-linecap="round"/></svg>`,
