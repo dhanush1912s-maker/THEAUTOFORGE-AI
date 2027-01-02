@@ -789,35 +789,6 @@ html.af-preloading .nimbus-nav-fixed{visibility:hidden!important;opacity:0!impor
   <!-- ========================================================================= -->
   <!-- 1b. AFTER-PAYMENT MESSAGE (shown only when Dodo returns to this page)      -->
   <!-- ========================================================================= -->
-  <div id="af-paid" hidden class="px-6 pt-10 sm:pt-12">
-    <div class="max-w-4xl mx-auto rounded-2xl border border-emerald-200 bg-emerald-50 px-6 sm:px-8 py-6" role="status" aria-live="polite">
-      <div class="flex items-start gap-4">
-        <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-        </div>
-        <div class="min-w-0">
-          <h2 class="font-heading text-xl sm:text-2xl font-bold text-[#2D274B] mb-1" data-paid-title>Payment received. Thank you!</h2>
-          <p class="text-sm sm:text-[15px] text-[rgba(45,39,75,0.8)] leading-relaxed mb-4" data-paid-text>Your license key and download link are on the way to your email.</p>
-          <div id="afPaidKeyWrap" hidden class="mb-4">
-            <span class="block text-xs font-bold uppercase tracking-wider text-[rgba(45,39,75,0.7)] mb-1.5">Your license key</span>
-            <div class="flex flex-wrap items-center gap-2">
-              <code id="afPaidKey" class="px-3 py-2 rounded-lg bg-white border border-[rgba(45,39,75,0.15)] text-[#2D274B] text-sm font-mono break-all"></code>
-              <button type="button" id="afPaidCopy" class="btn-primary px-4 py-2 text-sm rounded-lg font-semibold">Copy key</button>
-            </div>
-          </div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-[rgba(45,39,75,0.75)] mb-2">Your next steps</h3>
-          <ol class="text-sm text-[rgba(45,39,75,0.8)] space-y-1 list-decimal pl-5">
-            <li>Open the email from Dodo Payments. It has your license key and download link.</li>
-            <li>Install AutoForge AI on your computer.</li>
-            <li>Open AutoForge AI and enter your license key when the app asks for it.</li>
-            <li>The app activates your license and your workspace is ready.</li>
-          </ol>
-          <p class="text-xs text-[rgba(45,39,75,0.7)] mt-4">No email after 10 minutes? Write to <a href="mailto:support@theautoforgeai.com" class="text-[#1F77FF] font-medium underline">support@theautoforgeai.com</a>.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- ========================================================================= -->
   <!-- 2. THE PRICE CARD                                                         -->
   <!-- ========================================================================= -->
@@ -1510,87 +1481,25 @@ html.af-preloading .nimbus-nav-fixed{visibility:hidden!important;opacity:0!impor
 }
 </style>
 <script>
-/* ===== Amount selector + Dodo Payments checkout =====
-   Setup:
-   1. In Dodo Payments, create a One Time product with Pay What You Want enabled.
-      Minimum $15, suggested $29. Add a License Key entitlement to it.
-   2. Paste your product ID (pdt_...) in AF_DODO_PRODUCT_ID below.
-   3. Set AF_DODO_TEST_MODE to true for test payments, false for live payments.
-   4. Set the product's return/redirect URL to this pricing page.
-   If AF_DODO_PRODUCT_ID is empty, the buttons keep the email fallback. */
+/* Amount selector: the server validates the price again in cents. */
 (function () {
-  var AF_DODO_PRODUCT_ID = "";
-  var AF_DODO_TEST_MODE = false;
-  var AF_CHECKOUT_URL = "";
-  var MIN = 15, amount = 29;
-  var radios = document.querySelectorAll('input[name="afAmt"]');
-  var box = document.getElementById('afAmtBox'), custom = document.getElementById('afAmtCustom');
-  var labels = document.querySelectorAll('[data-amt-label]');
-  var buttons = document.querySelectorAll('a[data-checkout]');
-
-  function checkoutUrl() {
-    if (/^https?:\/\//i.test(AF_CHECKOUT_URL)) return AF_CHECKOUT_URL;
-    if (!/^pdt_/.test(AF_DODO_PRODUCT_ID)) return "";
-    var host = AF_DODO_TEST_MODE ? 'https://test.checkout.dodopayments.com' : 'https://checkout.dodopayments.com';
-    var back = location.protocol === 'file:' ? '' : location.origin + location.pathname + '?paid=1';
-    var url = host + '/buy/' + encodeURIComponent(AF_DODO_PRODUCT_ID) +
-      '?paymentAmount=' + encodeURIComponent(String(amount));
-    if (back) url += '&redirect_url=' + encodeURIComponent(back);
-    url += '&metadata_source=website&metadata_amount=' + encodeURIComponent(String(amount));
-    return url;
-  }
+  var custom=document.getElementById('afAmtCustom'), box=document.getElementById('afAmtBox');
   function render() {
-    Array.prototype.forEach.call(labels, function (n) { n.textContent = '$' + amount; });
-    var url = checkoutUrl();
-    Array.prototype.forEach.call(buttons, function (a) {
-      if (!a.getAttribute('data-mailto')) a.setAttribute('data-mailto', a.getAttribute('href') || '');
-      a.setAttribute('href', url || a.getAttribute('data-mailto'));
-      if (url) { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); }
+    var selected=document.querySelector('input[name="afAmt"]:checked');
+    box.hidden=selected.value !== 'custom';
+    var amount=selected.value === 'custom' ? custom.value : selected.value;
+    var valid=/^\d+(\.\d{1,2})?$/.test(amount) && Number(amount)>=15 && Number(amount)<=10000;
+    document.querySelectorAll('[data-amt-label]').forEach(function(n){n.textContent='$'+amount;});
+    document.querySelectorAll('a[data-checkout]').forEach(function(a){
+      a.href=valid ? '/checkout/?amount='+encodeURIComponent(amount) : '#price-card';
+      a.removeAttribute('target');
+      a.onclick=function(e){if(!valid){e.preventDefault();custom.reportValidity();custom.focus();}};
     });
   }
-  function pick() {
-    var v = document.querySelector('input[name="afAmt"]:checked').value;
-    box.hidden = v !== 'custom';
-    amount = v === 'custom' ? Math.max(MIN, Math.round(parseFloat(custom.value) || MIN)) : parseInt(v, 10);
-    render();
-  }
-  Array.prototype.forEach.call(radios, function (r) { r.addEventListener('change', pick); });
-  custom.addEventListener('input', pick);
-  custom.addEventListener('blur', function () { custom.value = Math.max(MIN, Math.round(parseFloat(custom.value) || MIN)); pick(); });
+  document.querySelectorAll('input[name="afAmt"]').forEach(function(r){r.addEventListener('change',render);});
+  custom.min='15'; custom.max='10000'; custom.step='0.01'; custom.required=true;
+  custom.addEventListener('input',render);
   render();
-})();
-
-/* ===== After-payment message and onboarding ===== */
-(function () {
-  var q;
-  try { q = new URLSearchParams(location.search); } catch (e) { return; }
-  var paid = q.get('paid') || q.get('payment_id');
-  if (!paid) return;
-  var el = document.getElementById('af-paid');
-  if (!el) return;
-  el.hidden = false;
-  var status = (q.get('status') || '').toLowerCase();
-  if (status && status !== 'succeeded' && status !== 'success' && status !== 'active') {
-    var t = el.querySelector('[data-paid-title]'), d = el.querySelector('[data-paid-text]');
-    if (t) t.textContent = 'Payment not complete yet';
-    if (d) d.textContent = 'If you paid, your license key will arrive by email. If not, you can try again below.';
-  }
-  var key = q.get('license_key');
-  if (key) {
-    var wrap = document.getElementById('afPaidKeyWrap'), code = document.getElementById('afPaidKey');
-    if (wrap && code) {
-      code.textContent = key;
-      wrap.hidden = false;
-      var d2 = el.querySelector('[data-paid-text]');
-      if (d2) d2.textContent = 'Your purchase is complete. Your license key is below. Keep it safe.';
-      var btn = document.getElementById('afPaidCopy');
-      if (btn) btn.addEventListener('click', function () {
-        var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy key'; }, 1800); };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(key).then(done, done);
-        else done();
-      });
-    }
-  }
 })();
 
 /* ===== Open an FAQ answer when linked to (e.g. "All sales are final" -> refund answer) ===== */

@@ -1,0 +1,29 @@
+# Example Render Blueprint. Starter + persistent disk are paid resources.
+# Review Render pricing before deploying. No deployment has been performed.
+services:
+  - type: web
+    name: autoforge-website
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --ignore-scripts
+    startCommand: npm start
+    healthCheckPath: /pricing/
+    disk:
+      name: checkout-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 24.18.0
+      - key: APP_URL
+        sync: false
+      - key: DATA_DIR
+        value: /var/data
+      - key: DODO_PAYMENTS_ENVIRONMENT
+        value: test_mode
+      - key: DODO_PAYMENTS_API_KEY
+        sync: false
+      - key: DODO_PAYMENTS_WEBHOOK_KEY
+        sync: false
+      - key: DODO_PRODUCT_ID
+        sync: false
